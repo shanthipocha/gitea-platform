@@ -26,6 +26,7 @@ spec:
       labels:
         app: seaweedfs
     spec:
+      enableServiceLinks: false
       containers:
         - name: seaweedfs
           image: chrislusf/seaweedfs:latest
