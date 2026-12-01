@@ -1,0 +1,52 @@
+# Bundled DB and cache OFF: we use external Postgres (RDS on AWS)
+postgresql:
+  enabled: false
+postgresql-ha:
+  enabled: false
+valkey:
+  enabled: false
+valkey-cluster:
+  enabled: false
+
+persistence:
+  enabled: true
+  size: 2Gi
+
+gitea:
+  admin:
+    existingSecret: gitea-admin-secret
+    email: admin@example.com
+  config:
+    database:
+      DB_TYPE: postgres
+      HOST: postgres.gitea.svc.cluster.local:5432
+      NAME: gitea
+      USER: gitea
+    cache:
+      ADAPTER: memory
+    session:
+      PROVIDER: memory
+    queue:
+      TYPE: level
+    storage:
+      STORAGE_TYPE: minio
+      MINIO_ENDPOINT: s3.gitea.svc.cluster.local:8333
+      MINIO_BUCKET: gitea
+      MINIO_LOCATION: us-east-1
+      MINIO_USE_SSL: "false"
+  additionalConfigFromEnvs:
+    - name: GITEA__database__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: POSTGRES_PASSWORD
+    - name: GITEA__storage__MINIO_ACCESS_KEY_ID
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: MINIO_ROOT_USER
+    - name: GITEA__storage__MINIO_SECRET_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: gitea-secrets
+          key: MINIO_ROOT_PASSWORD

@@ -2,7 +2,7 @@
 
 ## Stages
 - [x] 1. Plan, cost, pre-checks
-- [ ] 2. Generic app on kind
+- [x] 2. Generic app on kind
 - [ ] 3. Terraform on AWS
 - [ ] 4. CI with OIDC
 - [ ] 5. Deploy and verify
@@ -18,3 +18,10 @@
 - Est. cost while running: ~$0.30-0.35/hr; destroy after each session
 - AWS free plan ends Dec 3 2026: write Terraform first, then one apply/verify/destroy block
 - Local (kind) stand-ins: Postgres pod for RDS, MinIO for S3, plain Secret for Secrets Manager
+
+## Stage 2 notes (kind)
+- Postgres pod = RDS stand-in; SeaweedFS = S3 stand-in (minio/minio image not pullable from Docker Hub)
+- SeaweedFS needs enableServiceLinks: false (Service named s3 injects S3_PORT env var that breaks its flags)
+- Gitea chart 12.7.0, bundled postgres/valkey off; verified: tables in Postgres, avatars in S3 bucket
+- TODO before AWS: set ROOT_URL/DOMAIN (default is git.example.com); real cache/session/queue choices
+- Chart PVC has helm.sh/resource-policy keep: delete PVC by hand before terraform destroy
