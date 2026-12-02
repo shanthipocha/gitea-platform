@@ -1,4 +1,4 @@
-# Bundled DB and cache OFF: we use external Postgres (RDS on AWS)
+# Shared by every environment. Storage settings live in the overlays.
 postgresql:
   enabled: false
 postgresql-ha:
@@ -28,25 +28,3 @@ gitea:
       PROVIDER: memory
     queue:
       TYPE: level
-    storage:
-      STORAGE_TYPE: minio
-      MINIO_ENDPOINT: s3.gitea.svc.cluster.local:8333
-      MINIO_BUCKET: gitea
-      MINIO_LOCATION: us-east-1
-      MINIO_USE_SSL: "false"
-  additionalConfigFromEnvs:
-    - name: GITEA__database__PASSWD
-      valueFrom:
-        secretKeyRef:
-          name: gitea-secrets
-          key: POSTGRES_PASSWORD
-    - name: GITEA__storage__MINIO_ACCESS_KEY_ID
-      valueFrom:
-        secretKeyRef:
-          name: gitea-secrets
-          key: MINIO_ROOT_USER
-    - name: GITEA__storage__MINIO_SECRET_ACCESS_KEY
-      valueFrom:
-        secretKeyRef:
-          name: gitea-secrets
-          key: MINIO_ROOT_PASSWORD
