@@ -25,3 +25,12 @@
 - Gitea chart 12.7.0, bundled postgres/valkey off; verified: tables in Postgres, avatars in S3 bucket
 - TODO before AWS: set ROOT_URL/DOMAIN (default is git.example.com); real cache/session/queue choices
 - Chart PVC has helm.sh/resource-policy keep: delete PVC by hand before terraform destroy
+
+## Azure plan (pre-checks passed, Dec 2026)
+- Subscription: Azure subscription 1 (Enabled), 0 resource groups, 6 providers Registered
+- Region: canadacentral
+- AKS: 2 x Standard_D2s_v3 (DSv3 quota 10, 0 used), Kubernetes 1.36 (default in region)
+- NOT usable: Bsv2 family and Dv5/DDSv5/DADSv5 families (quota 0)
+- PostgreSQL Flexible Server: Burstable Standard_B1ms, not offer-restricted
+- Build order: tfstate bootstrap -> VNet -> AKS (OIDC + workload identity) -> PostgreSQL (private) -> Storage/Blob -> Key Vault + managed identity -> ingress/DNS/TLS (needs domain)
+- Gitea storage on Azure: Blob is not S3-compatible, check Gitea docs for the Azure Blob storage type
