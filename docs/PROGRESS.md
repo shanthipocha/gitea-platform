@@ -38,7 +38,7 @@
 ## Azure stage 3 progress
 - [x] tfstate bootstrap (rg-tfstate, versioned container, Storage Blob Data Contributor for my user)
 - [x] Backend + provider + rg-gitea applied
-- [ ] VNet and subnets
+- [x] VNet and subnets
 - [ ] AKS
 - [ ] PostgreSQL Flexible Server (private)
 - [ ] Storage + Key Vault
