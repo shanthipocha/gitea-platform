@@ -59,3 +59,17 @@
   kubectl context switches to aks-gitea after get-credentials, so check before every command.
 - Rebuild: terraform apply, get-credentials, helm pull + install ESO, render-aks.sh, apply external-secrets.yaml, install Gitea (about 45 min).
 - Next: AWS retry (SCP check), buy domain, remaining tests, ingress + TLS, monitoring, email + ServiceNow.
+
+## Azure session 1 (Dec 2026): applied, tested, destroyed
+- Applied 22 resources total (rg, VNet, 2 subnets, AKS, private PostgreSQL B1ms, Blob, Key Vault, ESO identity). Apply took ~7.5 min, destroy verified clean.
+- AKS 1.36, 2x D2s_v3 (~$0.188/hr each). Session ran ~1.5h, est. under $1.
+- Verified: ESO synced Key Vault secrets (lengths 24/88/24), Gitea on managed Postgres (116 tables), avatars in Blob, repo push + clone via port-forward.
+- NOT tested: attachment upload to Blob, pod restart persistence, public URL/TLS (needs domain), monitoring, alerting, CI with OIDC.
+- Lessons: Bsv2/Dv5 quota 0 on new subs; state-account owner needs a data role (403 on init);
+  Gitea azureblob needs the account key (not passwordless like S3 + IRSA);
+  ESO chart download timed out (helm pull first, IPv6 sysctl);
+  automatic_upgrade_channel "none" is invalid (omit it);
+  base values must not hold storage settings (null override renders <nil>), so storage lives in overlays;
+  kubectl context switches to aks-gitea after get-credentials, so check before every command.
+- Rebuild: terraform apply, get-credentials, helm pull + install ESO, render-aks.sh, apply external-secrets.yaml, install Gitea (about 45 min).
+- Next: AWS retry (SCP check), buy domain, remaining tests, ingress + TLS, monitoring, email + ServiceNow.
