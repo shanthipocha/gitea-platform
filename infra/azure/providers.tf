@@ -14,5 +14,9 @@ terraform {
 
 # subscription_id comes from the ARM_SUBSCRIPTION_ID environment variable
 provider "azurerm" {
-  features {}
+  features {
+    key_vault {
+      purge_soft_delete_on_destroy = true
+    }
+  }
 }
