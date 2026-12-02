@@ -34,3 +34,14 @@
 - PostgreSQL Flexible Server: Burstable Standard_B1ms, not offer-restricted
 - Build order: tfstate bootstrap -> VNet -> AKS (OIDC + workload identity) -> PostgreSQL (private) -> Storage/Blob -> Key Vault + managed identity -> ingress/DNS/TLS (needs domain)
 - Gitea storage on Azure: Blob is not S3-compatible, check Gitea docs for the Azure Blob storage type
+
+## Azure stage 3 progress
+- [x] tfstate bootstrap (rg-tfstate, versioned container, Storage Blob Data Contributor for my user)
+- [x] Backend + provider + rg-gitea applied
+- [ ] VNet and subnets
+- [ ] AKS
+- [ ] PostgreSQL Flexible Server (private)
+- [ ] Storage + Key Vault
+- [ ] Managed identity + Gitea deploy
+- [ ] Ingress / DNS / TLS (needs domain)
+- Lesson: state account owner still needs a data role (403 AuthorizationPermissionMismatch on init)
